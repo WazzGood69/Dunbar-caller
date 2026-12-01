@@ -323,7 +323,7 @@ input,button{max-width:100%;min-width:0}
 <header><b id="htl">DUNBAR CALLER</b><span id="dot" class="d"></span><button onclick="sheet(1)">＋</button></header>
 <div id="list" class="tp"></div><div id="reqs" class="tp" hidden></div><div id="vms" class="tp" hidden></div>
 <div id="setp" class="tp" hidden><h4>Profile</h4><div class="ag" id="pap"></div><div class="cg" id="pcp"></div><input id="pn" maxlength="20" placeholder="@username" autocomplete="username"><button class="pri" onclick="saveProf()">Save profile</button>
-<h4>Theme</h4><div id="th"></div><h4>Wallpaper</h4><div id="wpk"></div><h4>Alerts</h4><div id="nt"></div></div>
+<h4>Security</h4><button onclick="DunbarGate.lock()">LOCK SECURE SESSION</button><h4>Theme</h4><div id="th"></div><h4>Wallpaper</h4><div id="wpk"></div><h4>Alerts</h4><div id="nt"></div></div>
 <nav id="tabs"></nav></div>
 
 <div id="chat" class="pg" hidden>
@@ -346,12 +346,14 @@ input,button{max-width:100%;min-width:0}
 <div id="toast" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="/security-gate.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S;try{S=JSON.parse(localStorage.getItem('bc'))}catch(e){}
+const DC_STORE_KEY="bc:"+(localStorage.getItem("dc_vault_id")||"legacy");
+let S;try{S=JSON.parse(localStorage.getItem(DC_STORE_KEY))}catch(e){}
 S=S||{me:null,friends:{},groups:{},msgs:{},pend:{}};if(S.me)delete S.me.burner;Object.values(S.friends||{}).forEach(f=>delete f.burner);S.un=S.un||{};S.dq=S.dq||{};
-const save=()=>{try{localStorage.setItem('bc',JSON.stringify(S))}catch(e){toast('Storage full, media not saved')}};save();
+const save=()=>{try{localStorage.setItem(DC_STORE_KEY,JSON.stringify(S))}catch(e){toast('Storage full, media not saved')}};save();
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2800)}
 const nm=id=>S.me&&id===S.me.id?'Me':(S.friends[id]?S.friends[id].name:id);
 const rd=(b,cb)=>{const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(b)};
@@ -711,5 +713,5 @@ function wpUI(){let w=localStorage.getItem('bcw')||'ops';if(!Object.prototype.ha
 applyWall(localStorage.getItem('bcw')||'ops');
 wpUI();
 apUI();
-intro(boot);
+intro(()=>DunbarGate.gate(boot));
 </script></body></html>

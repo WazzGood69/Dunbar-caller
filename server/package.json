@@ -1,11 +1,20 @@
 {
   "name": "dunbar-caller-signaling",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "engines": { "node": "20.x" },
-  "scripts": { "start": "node index.js" },
+  "engines": {
+    "node": "20.x"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
   "dependencies": {
     "express": "^4.21.2",
-    "peer": "^1.0.2"
+    "peer": "^1.0.2",
+    "argon2": "^0.41.1",
+    "pg": "^8.13.1",
+    "express-rate-limit": "^7.5.0",
+    "cookie-parser": "^1.4.7",
+    "helmet": "^8.0.0"
   }
 }
